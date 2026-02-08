@@ -12,6 +12,7 @@ A customizable tri-state switch widget for Flutter. Allows users to select one o
 - **Controlled widget** — parent owns state via `value` and `onChanged`
 - **Haptic feedback** — optional light haptic on state change
 - **Disabled state** — non-interactive mode with dimmed visuals
+- **Per-segment disable** — disable individual segments while keeping others interactive
 - **Flexible icons** — accepts any widget (icons, text, images)
 
 ## Installation
@@ -74,6 +75,7 @@ TrioSwitch(
 | `animationDuration` | `Duration` | `300ms` | Duration of the sliding animation. |
 | `animationCurve` | `Curve` | `Curves.easeInOut` | Curve for the sliding animation. |
 | `disabled` | `bool` | `false` | Non-interactive with reduced opacity. |
+| `disabledStates` | `List<bool>?` | `null` | Per-segment disable. Exactly 3 booleans; `true` = disabled. |
 | `hapticFeedback` | `bool` | `true` | Trigger light haptic on state change. |
 
 ## Customization Example
@@ -109,6 +111,23 @@ TrioSwitch(
   inactiveIconColor: Colors.deepPurple.shade300,
   borderRadius: 20,
   height: 56,
+)
+```
+
+## Disabling Individual Segments
+
+Use `disabledStates` to disable specific segments while keeping others interactive. Disabled segments appear dimmed and ignore taps.
+
+```dart
+TrioSwitch(
+  value: _value,
+  onChanged: (v) => setState(() => _value = v),
+  icons: [
+    Icon(Icons.close),
+    Icon(Icons.remove),
+    Icon(Icons.check),
+  ],
+  disabledStates: [true, false, false], // first segment disabled
 )
 ```
 

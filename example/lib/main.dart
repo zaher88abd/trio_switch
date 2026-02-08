@@ -34,6 +34,8 @@ class _ExamplePageState extends State<ExamplePage> {
   int _disabledValue = 2;
   int _mediaValue = 1;
   int _sizeValue = 0;
+  int _partialDisabledValue = 1;
+  int _lockedValue = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -114,6 +116,43 @@ class _ExamplePageState extends State<ExamplePage> {
                 disabled: true,
               ),
               stateValue: _disabledValue,
+            ),
+
+            const SizedBox(height: 32),
+
+            // Partially disabled segments
+            _buildSection(
+              title: 'Partially Disabled (first segment disabled)',
+              child: TrioSwitch(
+                value: _partialDisabledValue,
+                onChanged: (v) =>
+                    setState(() => _partialDisabledValue = v),
+                icons: const [
+                  Icon(Icons.close),
+                  Icon(Icons.remove),
+                  Icon(Icons.check),
+                ],
+                disabledStates: const [true, false, false],
+              ),
+              stateValue: _partialDisabledValue,
+            ),
+
+            const SizedBox(height: 32),
+
+            // Locked on selected (all others disabled)
+            _buildSection(
+              title: 'Locked Selection (only first enabled & selected)',
+              child: TrioSwitch(
+                value: _lockedValue,
+                onChanged: (v) => setState(() => _lockedValue = v),
+                icons: const [
+                  Icon(Icons.lock_open),
+                  Icon(Icons.lock),
+                  Icon(Icons.lock),
+                ],
+                disabledStates: const [false, true, true],
+              ),
+              stateValue: _lockedValue,
             ),
 
             const SizedBox(height: 32),

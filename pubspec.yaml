@@ -1,6 +1,6 @@
 name: trio_switch
 description: A customizable tri-state switch widget for Flutter. Allows users to select one of three states with a smooth sliding indicator animation.
-version: 1.0.1
+version: 1.1.0
 homepage: https://github.com/zaher88abd/trio_switch
 
 environment:

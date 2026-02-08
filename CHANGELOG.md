@@ -1,3 +1,10 @@
+## 1.1.0
+
+* Added `disabledStates` parameter to disable individual segments while keeping others interactive.
+* Disabled segments appear dimmed (reduced opacity) and ignore taps.
+* Added example demonstrating partially disabled and locked selection states.
+* Updated README with per-segment disable documentation.
+
 ## 1.0.1
 
 * Fixed installation version in README.

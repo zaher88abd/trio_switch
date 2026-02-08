@@ -47,8 +47,11 @@ class TrioSwitch extends StatelessWidget {
     this.animationCurve = Curves.easeInOut,
     this.disabled = false,
     this.hapticFeedback = true,
+    this.disabledStates,
   })  : assert(value >= 0 && value <= 2, 'value must be 0, 1, or 2'),
-        assert(icons.length == 3, 'icons must contain exactly 3 widgets');
+        assert(icons.length == 3, 'icons must contain exactly 3 widgets'),
+        assert(disabledStates == null || disabledStates.length == 3,
+            'disabledStates must contain exactly 3 booleans');
 
   /// The currently selected state (0, 1, or 2).
   final int value;
@@ -109,6 +112,12 @@ class TrioSwitch extends StatelessWidget {
   /// Whether to trigger light haptic feedback on state change.
   final bool hapticFeedback;
 
+  /// Which segments are disabled (non-tappable and visually dimmed).
+  ///
+  /// Must contain exactly 3 booleans if provided. A `true` value at an index
+  /// means that segment is disabled. Defaults to `null` (all segments enabled).
+  final List<bool>? disabledStates;
+
   @override
   Widget build(BuildContext context) {
     final effectiveTrackColor = trackColor ?? Colors.grey[200]!;
@@ -153,6 +162,8 @@ class TrioSwitch extends StatelessWidget {
             Row(
               children: List.generate(3, (index) {
                 final isActive = index == value;
+                final isSegmentDisabled =
+                    disabledStates != null && disabledStates![index];
                 final iconColor = isActive
                     ? effectiveActiveIconColor
                     : effectiveInactiveIconColor;
@@ -160,24 +171,29 @@ class TrioSwitch extends StatelessWidget {
                 return Expanded(
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      if (index != value) {
-                        if (hapticFeedback) {
-                          HapticFeedback.lightImpact();
-                        }
-                        onChanged(index);
-                      }
-                    },
-                    child: Center(
-                      child: AnimatedScale(
-                        scale: isActive ? 1.1 : 1.0,
-                        duration: animationDuration,
-                        curve: animationCurve,
-                        child: IconTheme.merge(
-                          data: IconThemeData(color: iconColor),
-                          child: DefaultTextStyle.merge(
-                            style: TextStyle(color: iconColor),
-                            child: icons[index],
+                    onTap: isSegmentDisabled
+                        ? null
+                        : () {
+                            if (index != value) {
+                              if (hapticFeedback) {
+                                HapticFeedback.lightImpact();
+                              }
+                              onChanged(index);
+                            }
+                          },
+                    child: Opacity(
+                      opacity: isSegmentDisabled ? 0.3 : 1.0,
+                      child: Center(
+                        child: AnimatedScale(
+                          scale: isActive ? 1.1 : 1.0,
+                          duration: animationDuration,
+                          curve: animationCurve,
+                          child: IconTheme.merge(
+                            data: IconThemeData(color: iconColor),
+                            child: DefaultTextStyle.merge(
+                              style: TextStyle(color: iconColor),
+                              child: icons[index],
+                            ),
                           ),
                         ),
                       ),
