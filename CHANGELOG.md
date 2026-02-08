@@ -1,3 +1,11 @@
-## 0.0.1
+## 1.0.0
 
-* TODO: Describe initial release.
+* Initial stable release of `trio_switch`.
+* `TrioSwitch` widget with three-state selection and animated sliding indicator.
+* Customizable track and indicator decorations, colors, and animations.
+* Configurable width, height, padding, and border radius.
+* Active and inactive icon color support.
+* Configurable animation duration and curve.
+* Haptic feedback and disabled state support.
+* Added example project.
+* Comprehensive widget tests.
