@@ -9,3 +9,4 @@
 * Haptic feedback and disabled state support.
 * Added example project.
 * Comprehensive widget tests.
+* Added MIT license.
