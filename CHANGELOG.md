@@ -1,3 +1,7 @@
+## 1.0.1
+
+* Fixed installation version in README.
+
 ## 1.0.0
 
 * Initial stable release of `trio_switch`.

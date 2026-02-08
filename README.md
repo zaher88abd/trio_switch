@@ -20,7 +20,7 @@ Add `trio_switch` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  trio_switch: ^0.0.1
+  trio_switch: ^1.0.0
 ```
 
 Then run:
